@@ -1,3 +1,28 @@
+# Technologies
+
+## Streaming 
+
+### How it works
+
+We use HLS in order to stream videos to the client. HLS is a media streaming protocol which allows browsers to download media in parts (aka chunks) instead of downloading it all at once. In order to work HLS uses a plain-text `.m3u8` file to let the browser know where each chunk is located (among many other things). An example .m3u8 file looks like this
+
+```
+#EXTM3U
+#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio_high",NAME="english stereo",LANGUAGE="en",AUTOSELECT=YES,URI="105560_audio_1_stereo_128000.m3u8"
+
+#EXT-X-STREAM-INF:BANDWIDTH=18128000,CODECS="avc1.42c00d,mp4a.40.2",RESOLUTION=3840x1920,AUDIO="audio_high"
+105560_video_1920_9000000.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=10128000,CODECS="avc1.42c00d,mp4a.40.2",RESOLUTION=2160x1080,AUDIO="audio_high"
+105560_video_1080_5000000.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=6128000,CODECS="avc1.42c00d,mp4a.40.2",RESOLUTION=1440x720,AUDIO="audio_high"
+105560_video_720_3000000.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=3128000,CODECS="avc1.42c00d,mp4a.40.2",RESOLUTION=1080x540,AUDIO="audio_high"
+105560_video_540_1500000.m3u8
+#EXT-X-STREAM-INF:BANDWIDTH=2128000,CODECS="avc1.42c00d,mp4a.40.2",RESOLUTION=720x360,AUDIO="audio_high"
+105560_video_360_1000000.m3u8
+```
+
+
 # Backend
 
 The backend application is using ASP.NET
