@@ -32,6 +32,6 @@ Video streaming uses HLS. When making requests for each chunk, make sure that th
 
 |Route|Method|Description|Parameters|
 |-----|------|-----------|----------|
-|/playlist/create|`post`|Creates a playlist|`name` (required)<br />`description`<br />`previewImage`|
-|/playlist/(:id)|`get`|Gets all information about a playlist, including all video objects|`id` the id of the playlist|
-|/playlist/(:id)|`put`|Updates all information about a playlist|`id` the id of the playlist<br />`name` (required)<br />`description`<br />`previewImage`|
+|/playlist/create `auth`|`post`|Creates a playlist|`name` (required)<br />`description`<br />`previewImage`|
+|/playlist/(:id)|`get`|If authorized, gets all information about a playlist, including all video objects|`id` the id of the playlist|
+|/playlist/(:id) `auth`|`put`|Updates all information about a playlist|`id` the id of the playlist<br />`name` (required)<br />`description`<br />`previewImage`|
