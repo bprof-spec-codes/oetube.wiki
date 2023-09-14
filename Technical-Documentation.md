@@ -18,7 +18,7 @@ The site uses Office 365 accounts in order to authenticate users. After logging 
 ### Video
 |Route|Method|Description|Parameters|
 |-----|------|-----------|----------|
-|/video/create `auth`|`post`|Creates a video object, and returns its unique id|`name` (required)<br />`description`<br />`indexImage`|
+|/video/create `auth`|`post`|Creates a video object, and returns its unique id|`name` (required)<br />`groups[]` (required) - The array of groups that have permission to view the video<br />`description`<br />`indexImage`|
 |/video/upload/ffmpeg/(:id)/(:resolution) `auth`|`post`|Uploads an FFMpeg video to the server|`id` (required) - The id of the video object<br />`resolution` (required) - the resolution of the video<br />|
 |/video/upload/raw/(:id) `auth`|`post`|Uploads the 'raw' video to the server, which converts it to FFMpeg|`id` (required) - The id of the video object|
 |/video/(:id)|`get`|If authorized, gets the details of the specified video|`id` (required) - The id of the video object|
