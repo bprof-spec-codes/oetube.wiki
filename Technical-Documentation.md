@@ -16,6 +16,9 @@ The site uses Office 365 accounts in order to authenticate users. After logging 
 |/user/logout `auth`|`post` `get`|Logs out the user|-|
 
 ### Video
+
+Video streaming uses HLS. When making requests for each chunk, make sure that the header contains the JWT token!
+
 |Route|Method|Description|Parameters|
 |-----|------|-----------|----------|
 |/video/create `auth`|`post`|Creates a video object, and returns its unique id|`name` (required)<br />`groups[]` (required) - The array of groups that have permission to view the video<br />`description`<br />`indexImage`|
@@ -24,3 +27,11 @@ The site uses Office 365 accounts in order to authenticate users. After logging 
 |/video/upload/ffmpeg/(:id)/(:resolution) `auth`|`post`|Uploads an FFMpeg video to the server|`id` (required) - The id of the video object<br />`resolution` (required) - the resolution of the video<br />|
 |/video/upload/raw/(:id) `auth`|`post`|Uploads the 'raw' video to the server, which converts it to FFMpeg|`id` (required) - The id of the video object|
 |/video/chunk/(:id)|`get`|If authorized, gets a part of the video|`id` (required) - The id of the video object<br />`chunk` (required) - The offset of the chunk<br />`resolution` (required) - 1080/720/480|
+
+### Playlists
+
+|Route|Method|Description|Parameters|
+|-----|------|-----------|----------|
+|/playlist/create|`post`|Creates a playlist|`name` (required)<br />`description`<br />`previewImage`|
+|/playlist/(:id)|`get`|Gets all information about a playlist, including all video objects|`id` the id of the playlist|
+|/playlist/(:id)|`put`|Updates all information about a playlist|`id` the id of the playlist<br />`name` (required)<br />`description`<br />`previewImage`|
