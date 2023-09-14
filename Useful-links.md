@@ -5,4 +5,6 @@ https://medium.com/@mazvydas.tadaravicius/blazor-within-angular-2220b7893d75
 
 Frontend: https://github.com/rightonhana/hls-player
 
-Backend: https://www.c-sharpcorner.com/article/http-live-streaming-hls-vod/
+## Backend: 
+Streaming example: https://www.c-sharpcorner.com/article/http-live-streaming-hls-vod/
+Library for converting video to FFMpeg: https://github.com/rosenbjerg/FFMpegCore
