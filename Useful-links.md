@@ -1,3 +1,6 @@
+# Table diagram
+https://gitmind.com/app/docs/flugou74
+
 # WebAssembly
 https://medium.com/@mazvydas.tadaravicius/blazor-within-angular-2220b7893d75
 
